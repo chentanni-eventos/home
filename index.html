@@ -12,162 +12,152 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* =========================================
+/* =========================================
            VARIABLES Y ESTILOS GLOBALES
            Objetivo: Definir la paleta de colores dorada/negra 
            y asegurar consistencia tipográfica.
            ========================================= */
-        :root {
-            --gold: #D4AF37;
-            --gold-light: #F4E5BC;
-            --gold-dark: #AA8C2C;
-            --black: #0a0a0a;
-            --dark-gray: #1a1a1a;
-            --white: #ffffff;
-            --font-title: 'Cinzel', serif;
-            --font-body: 'Lato', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--black);
-            color: var(--white);
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        h1, h2, h3 {
-            font-family: var(--font-title);
-            letter-spacing: 2px;
-        }
-
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-
-        /* =========================================
+:root {
+--gold: #D4AF37;
+--gold-light: #F4E5BC;
+--gold-dark: #AA8C2C;
+--black: #0a0a0a;
+--dark-gray: #1a1a1a;
+--white: #ffffff;
+--font-title: 'Cinzel', serif;
+--font-body: 'Lato', sans-serif;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: var(--font-body);
+    background-color: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+h1, h2, h3 {
+    font-family: var(--font-title);
+    letter-spacing: 2px;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+ul {
+    list-style: none;
+}
+/* =========================================
            BARRA DE NAVEGACIÓN (NAV)
            Objetivo: Menú fijo superior con logo pequeño.
            Incluye menú hamburguesa para móviles.
            ========================================= */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            height: 80px;
-            background: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 5%;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .nav-logo img {
-            height: 50px; /* Tamaño controlado para loguito.png */
-            object-fit: contain;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links li a {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        .nav-links li a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--gold);
-            transition: width 0.3s;
-        }
-
-        .nav-links li a:hover { color: var(--gold); }
-        .nav-links li a:hover::after { width: 100%; }
-
-        /* Menú Hamburguesa (Móvil) */
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background-color: var(--gold);
-            transition: 0.3s;
-        }
-
-        /* =========================================
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+.nav-logo img {
+    height: 50px; /* Tamaño controlado para loguito.png */
+    object-fit: contain;
+}
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+.nav-links li a {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+    position: relative;
+}
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--gold);
+    transition: width 0.3s;
+}
+.nav-links li a:hover {
+    color: var(--gold);
+}
+.nav-links li a:hover::after {
+    width: 100%;
+}
+/* Menú Hamburguesa (Móvil) */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--gold);
+    transition: 0.3s;
+}
+/* =========================================
            SECCIÓN HOME
            Objetivo: Impacto visual inicial con fondo fullscreen,
            logo grande con resplandor y preview de servicios.
            ========================================= */
-        #home {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding-top: 80px;
-            position: relative;
-            
-            /* Fondo con blur elegante */
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('fondo.png'); 
-            /* NOTA: Reemplaza la URL anterior por: url('fondo.png') */
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-
-        .home-logo-container {
-            margin-bottom: 20px;
-        }
-
-        .home-logo {
-            width: 400pt; /* Tamaño solicitado */
-            max-width: 90%;
-            height: auto;
-            /* Resplandor tenue dorado */
-            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
-            transition: transform 0.5s ease;
-        }
-
-        .home-logo:hover {
-            transform: scale(1.02);
-            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
-        }
-
-        /* Separador elegante */
-        .elegant-separator {
-            width: 150px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            margin: 30px 0;
-        }
-
-        /* Preview de Servicios con Iconos Dorados */
-        .services-preview{
+#home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+    position: relative;
+    /* Fondo con blur elegante */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('fondo.png');
+    /* NOTA: Reemplaza la URL anterior por: url('fondo.png') */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.home-logo-container {
+    margin-bottom: 20px;
+}
+.home-logo {
+    width: 400pt; /* Tamaño solicitado */
+    max-width: 90%;
+    height: auto;
+    /* Resplandor tenue dorado */
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
+    transition: transform 0.5s ease;
+}
+.home-logo:hover {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
+}
+/* Separador elegante */
+.elegant-separator {
+    width: 150px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 30px 0;
+}
+/* Preview de Servicios con Iconos Dorados */
+.services-preview {
     display: flex;
     justify-content: center;
     align-items: center; /* ALINEACIÓN VERTICAL CENTRADA */
@@ -176,462 +166,436 @@
     margin: 20px 0;
     padding: 0 20px;
 }
-
-        .service-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 120px;
-        }
-
-        .service-icon {
-            font-size: 2.5rem;
-            color: var(--gold);
-            margin-bottom: 10px;
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
-        }
-
-        .service-title {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--gold-light);
-        }
-
-        .vertical-separator {
-            width: 1px;
-            height: 40px;
-            background-color: var(--gold);
-            opacity: 0.5;
-            align-self: center;
-        }
-
-        .home-desc {
-            font-size: 1.2rem;
-            margin: 30px 0;
-            font-weight: 300;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        /* Botón Dorado Elegante */
-        .btn-gold {
-            padding: 15px 40px;
-            background: linear-gradient(45deg, var(--gold-dark), var(--gold), var(--gold-dark));
-            background-size: 200% auto;
-            color: var(--black);
-            font-family: var(--font-title);
-            font-weight: bold;
-            font-size: 1rem;
-            border: none;
-            border-radius: 2px;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
-        }
-
-        .btn-gold:hover {
-            background-position: right center;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
-        }
-
-        /* =========================================
+.service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 120px;
+}
+.service-icon {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+.service-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold-light);
+}
+.vertical-separator {
+    width: 1px;
+    height: 40px;
+    background-color: var(--gold);
+    opacity: 0.5;
+    align-self: center;
+}
+.home-desc {
+    font-size: 1.2rem;
+    margin: 30px 0;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+/* Botón Dorado Elegante */
+.btn-gold {
+    padding: 15px 40px;
+    background: linear-gradient(45deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    background-size: 200% auto;
+    color: var(--black);
+    font-family: var(--font-title);
+    font-weight: bold;
+    font-size: 1rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+.btn-gold:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+}
+/* =========================================
            SECCIÓN NOSOTROS
            Objetivo: Presentar la filosofía de la empresa
            con fondo difuminado y texto centrado.
            ========================================= */
-        #nosotros {
-            min-height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 100px 5%;
-            position: relative;
-            
-            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('catalogo.png');
-            /* NOTA: Reemplaza la URL anterior por: url('catalogo.png') */
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-
-        .nosotros-content {
-            max-width: 900px;
-            text-align: center;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 60px;
-            background: rgba(10, 10, 10, 0.6);
-            backdrop-filter: blur(5px);
-        }
-
-        .nosotros-content h2 {
-            color: var(--gold);
-            font-size: 2.5rem;
-            margin-bottom: 30px;
-        }
-
-        .nosotros-content p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #ddd;
-            font-weight: 300;
-        }
-
-        /* =========================================
+#nosotros {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 5%;
+    position: relative;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('catalogo.png');
+    /* NOTA: Reemplaza la URL anterior por: url('catalogo.png') */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.nosotros-content {
+    max-width: 900px;
+    text-align: center;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 60px;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(5px);
+}
+.nosotros-content h2 {
+    color: var(--gold);
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+.nosotros-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ddd;
+    font-weight: 300;
+}
+/* =========================================
            SECCIÓN CATÁLOGO
            Objetivo: Galería interactiva con zoom y movimiento
            al pasar el cursor sobre los productos.
            ========================================= */
-        #catalogo {
-            padding: 100px 5%;
-            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('catalogo.png');
-            /* NOTA: Reemplaza la URL anterior por: url('catalogo.png') */
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            color: var(--gold);
-            margin-bottom: 60px;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 3px;
-            background: var(--gold);
-            margin: 15px auto 0;
-        }
-
-        .catalog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .catalog-card {
-            position: relative;
-            height: 350px;
-            overflow: hidden;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            cursor: pointer;
-        }
-
-        .catalog-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        /* Efecto de Zoom y Movimiento */
-        .catalog-card:hover img {
-            transform: scale(1.15) rotate(2deg);
-        }
-
-        .catalog-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            padding: 30px 20px;
-            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-            transform: translateY(20px);
-            opacity: 0;
-            transition: all 0.4s ease;
-        }
-
-        .catalog-card:hover .catalog-overlay {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .catalog-overlay h3 {
-            color: var(--gold);
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-        }
-
-        .catalog-overlay p {
-            font-size: 0.9rem;
-            color: #ccc;
-        }
-
-        /* =========================================
+#catalogo {
+    padding: 100px 5%;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('catalogo.png');
+    /* NOTA: Reemplaza la URL anterior por: url('catalogo.png') */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 60px;
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--gold);
+    margin: 15px auto 0;
+}
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.catalog-card {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    cursor: pointer;
+}
+.catalog-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+/* Efecto de Zoom y Movimiento */
+.catalog-card:hover img {
+    transform: scale(1.15) rotate(2deg);
+}
+.catalog-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+.catalog-card:hover .catalog-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+.catalog-overlay h3 {
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+.catalog-overlay p {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+/* =========================================
            SECCIÓN CONTACTO
            Objetivo: Formulario funcional y elegante para captar leads.
            ========================================= */
-        #contacto {
-            padding: 100px 5%;
-            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('catalogo.png');
-            /* NOTA: Reemplaza la URL anterior por: url('catalogo.png') */
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            display: flex;
-            justify-content: center;
-        }
-
-        .contact-form {
-            width: 100%;
-            max-width: 600px;
-            background: rgba(20, 20, 20, 0.9);
-            padding: 50px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-group label {
-            display: block;
-            color: var(--gold);
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            color: var(--white);
-            font-family: var(--font-body);
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--gold);
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        /* =========================================
+#contacto {
+    padding: 100px 5%;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('catalogo.png');
+    /* NOTA: Reemplaza la URL anterior por: url('catalogo.png') */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+}
+.contact-form {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(20, 20, 20, 0.9);
+    padding: 50px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+.form-group {
+    margin-bottom: 25px;
+}
+.form-group label {
+    display: block;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.1);
+}
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+/* =========================================
            BOTÓN FLOTANTE WHATSAPP
            Objetivo: Acceso rápido a chat con efecto destellante.
            Posición ajustable y responsive.
            ========================================= */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 100px;
-            right: 30px;
-            width: 65px;
-            height: 65px;
-            background-color: #25d366;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 35px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-            z-index: 1001;
-            transition: transform 0.3s;
-            
-            /* Efecto Destellante */
-            animation: pulse-glow 2s infinite;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            animation: none; /* Pausa animación al hover para leer tooltip */
-        }
-
-        /* Tooltip "CHATEA CON NOSOTROS" */
-        .whatsapp-float::before {
-            content: 'CHATEA CON NOSOTROS';
-            position: absolute;
-            right: 80px;
-            background: var(--white);
-            color: var(--black);
-            padding: 8px 15px;
-            border-radius: 5px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-
-        .whatsapp-float:hover::before {
-            opacity: 1;
-            visibility: visible;
-            right: 75px;
-        }
-
-        @keyframes pulse-glow {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-
-        /* =========================================
+.whatsapp-float {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background-color: #25d366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 1001;
+    transition: transform 0.3s;
+    /* Efecto Destellante */
+    animation: pulse-glow 2s infinite;
+}
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    animation: none; /* Pausa animación al hover para leer tooltip */
+}
+/* Tooltip "CHATEA CON NOSOTROS" */
+.whatsapp-float::before {
+    content: 'CHATEA CON NOSOTROS';
+    position: absolute;
+    right: 80px;
+    background: var(--white);
+    color: var(--black);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.whatsapp-float:hover::before {
+    opacity: 1;
+    visibility: visible;
+    right: 75px;
+}
+@keyframes pulse-glow {
+0% {
+box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+}
+70% {
+box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+}
+100% {
+box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+}
+}
+/* =========================================
            FOOTER
            Objetivo: Pie de página con datos, logo pequeño y redes.
            ========================================= */
-        footer {
-            background-color: var(--dark-gray);
-            padding: 50px 5% 30px;
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 30px;
-        }
+footer {
+    background-color: var(--dark-gray);
+    padding: 50px 5% 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+.footer-logo img {
+    height: 55pt; /* Tamaño solicitado */
+    object-fit: contain;
+}
+.footer-info {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+}
+.footer-info h4 {
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-family: var(--font-title);
+}
+.footer-info p {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+.footer-social {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+.social-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+.social-item i {
+    font-size: 1.8rem;
+    color: var(--gold);
+    transition: transform 0.3s, color 0.3s;
+}
+.social-item span {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaa;
+}
+.social-item:hover i {
+    transform: translateY(-5px);
+    color: var(--gold-light);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
 
-        .footer-logo img {
-            height: 55pt; /* Tamaño solicitado */
-            object-fit: contain;
-        }
-
-        .footer-info {
-            flex: 1;
-            min-width: 250px;
-            text-align: center;
-        }
-
-        .footer-info h4 {
-            color: var(--gold);
-            margin-bottom: 10px;
-            font-family: var(--font-title);
-        }
-
-        .footer-info p {
-            font-size: 0.9rem;
-            color: #aaa;
-            margin-bottom: 5px;
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 25px;
-            justify-content: center;
-        }
-
-        .social-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .social-item i {
-            font-size: 1.8rem;
-            color: var(--gold);
-            transition: transform 0.3s, color 0.3s;
-        }
-
-        .social-item span {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #aaa;
-        }
-
-        .social-item:hover i {
-            transform: translateY(-5px);
-            color: var(--gold-light);
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
-        }
-
-        /* =========================================
+/* =========================================
            RESPONSIVE DESIGN
            Objetivo: Adaptación perfecta a móviles y tablets.
            ========================================= */
-        @media (max-width: 992px) {
-            .home-logo { width: 300pt; }
-            .nosotros-content { padding: 40px 20px; }
-            .nosotros-content h2 { font-size: 2rem; }
-        }
+@media (max-width: 992px) {
+.home-logo {
+    width: 300pt;
+}
+.nosotros-content {
+    padding: 40px 20px;
+}
+.nosotros-content h2 {
+    font-size: 2rem;
+}
+}
 
-        @media (max-width: 768px) {
-            /* NAV Responsive */
-            .hamburger { display: flex; }
-            
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 80px);
-                background: rgba(10, 10, 10, 0.98);
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                transition: left 0.4s ease;
-            }
-
-            .nav-links.active { left: 0; }
-            .nav-links li a { font-size: 1.5rem; }
-
-            /* HOME Responsive */
-            .home-logo { width: 250pt; }
-            
-            .services-preview {
-                gap: 20px;
-            }
-            
-            .vertical-separator { display: none; } /* Ocultar separadores verticales en móvil */
-            
-            .service-item {
-                width: 45%; /* Dos columnas en móvil */
-                margin-bottom: 20px;
-            }
-
-            .home-desc { font-size: 1rem; padding: 0 20px; }
-
-            /* FOOTER Responsive */
-            footer {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .footer-logo { margin-bottom: 20px; }
-            
-            /* WHATSAPP Responsive Movable */
+@media (max-width: 768px) {
+/* NAV Responsive */
+.hamburger {
+    display: flex;
+}
+.nav-links {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background: rgba(10, 10, 10, 0.98);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: left 0.4s ease;
+}
+.nav-links.active {
+    left: 0;
+}
+.nav-links li a {
+    font-size: 1.5rem;
+}
+/* HOME Responsive */
+.home-logo {
+    width: 250pt;
+}
+.services-preview {
+    gap: 0.5px;
+}
+.vertical-separator {
+    display: none;
+} /* Ocultar separadores verticales en móvil */
+.service-item {
+    width: 45%; /* Dos columnas en móvil */
+    margin-bottom: 20px;
+}
+.home-desc {
+    font-size: 1rem;
+    padding: 0 20px;
+}
+/* FOOTER Responsive */
+footer {
+    flex-direction: column;
+    text-align: center;
+}
+.footer-logo {
+    margin-bottom: 20px;
+}
+/* WHATSAPP Responsive Movable */
             /* En móvil permitimos que el usuario lo mueva si es necesario, 
                pero por defecto se mantiene fijo abajo derecha para UX */
-            .whatsapp-float {
-                width: 55px;
-                height: 55px;
-                font-size: 28px;
-                bottom: 20px;
-                right: 20px;
-            }
-            
-            .whatsapp-float::before {
-                display: none; /* Ocultar tooltip en móvil para no tapar contenido */
-            }
-        }
+.whatsapp-float {
+    width: 55px;
+    height: 55px;
+    font-size: 28px;
+    bottom: 20px;
+    right: 20px;
+}
+.whatsapp-float::before {
+    display: none; /* Ocultar tooltip en móvil para no tapar contenido */
+}
+}
 
-        @media (max-width: 480px) {
-            .home-logo { width: 200pt; }
-            .service-item { width: 100%; } /* Una columna en pantallas muy pequeñas */
-            .contact-form { padding: 30px 20px; }
-        }
-    </style>
+@media (max-width: 457px) {
+.home-logo {
+    width: 200pt;
+}
+.service-item {
+    width: 100%;
+} /* Una columna en pantallas muy pequeñas */
+.contact-form {
+    padding: 30px 20px;
+}
+}
+</style>
 </head>
 <body>
 
