@@ -43,6 +43,11 @@ h1, h2, h3 {
     font-family: var(--font-title);
     letter-spacing: 2px;
 }
+        h4{
+    font-family: var(--font-title);
+            color: #AA8C2C;
+    letter-spacing: 2px;
+}
 a {
     text-decoration: none;
     color: inherit;
@@ -457,6 +462,40 @@ footer {
     align-items: center;
     gap: 30px;
 }
+        .site-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 32px;
+}
+footer-mapa iframe {
+  width: 100px;
+  height: 150px; /* Ajusta la altura a tu gusto */
+  border-radius: 10px;
+  display: block;
+}
+
+/* En celulares se apilan uno debajo del otro */
+@media (max-width: 768px) {
+  .footer-contenedor {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.footer-map iframe {
+  width: 100%;
+  height: 150px;
+  border: 0;
+  border-radius: 8px;
+    position: center;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+}
 .footer-logo img {
     height: 55pt; /* Tamaño solicitado */
     object-fit: contain;
@@ -711,7 +750,7 @@ footer {
         <div class="catalog-grid">
             <!-- Item 1: Mesas -->
             <div class="catalog-card">
-                <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=800&auto=format&fit=crop" alt="Mesas Elegantes">
+                <img src="silla1.jpeg" alt="Mesas Elegantes">
                 <div class="catalog-overlay">
                     <h3>Mesas</h3>
                     <p>Diseños exclusivos para banquetes y recepciones.</p>
@@ -720,7 +759,7 @@ footer {
 
             <!-- Item 2: Sillas -->
             <div class="catalog-card">
-                <img src="https://images.unsplash.com/photo-1506452305024-9d3f02d1c9b5?q=80&w=800&auto=format&fit=crop" alt="Sillas Tiffany">
+                <img src="mesa1.jpeg" alt="Sillas Tiffany">
                 <div class="catalog-overlay">
                     <h3>Sillas</h3>
                     <p>Comodidad y estilo en cada asiento.</p>
@@ -729,7 +768,7 @@ footer {
 
             <!-- Item 3: Toldos -->
             <div class="catalog-card">
-                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=800&auto=format&fit=crop" alt="Toldos Premium">
+                <img src="toldo1.jpg" alt="Toldos Premium">
                 <div class="catalog-overlay">
                     <h3>Toldos</h3>
                     <p>Estructuras resistentes con acabados de lujo.</p>
@@ -738,7 +777,7 @@ footer {
 
             <!-- Item 4: Flores -->
             <div class="catalog-card">
-                <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?q=80&w=800&auto=format&fit=crop" alt="Arreglos Florales">
+                <img src="flores1.jpg" alt="Arreglos Florales">
                 <div class="catalog-overlay">
                     <h3>Flores</h3>
                     <p>Arreglos naturales que embellecen tu celebración.</p>
@@ -747,7 +786,7 @@ footer {
 
             <!-- Item 5: Vajilla -->
             <div class="catalog-card">
-                <img src="https://images.unsplash.com/photo-1577932141267-2ca169c42347?q=80&w=800&auto=format&fit=crop" alt="Vajilla Fina">
+                <img src="vajilla1.jpg" alt="Vajilla Fina">
                 <div class="catalog-overlay">
                     <h3>Vajilla</h3>
                     <p>Porcelana y cristalería de alta gama.</p>
@@ -756,7 +795,7 @@ footer {
 
             <!-- Item 6: Globos -->
             <div class="catalog-card">
-                <img src="https://images.unsplash.com/photo-1530103862676-de3c9a59aa38?q=80&w=800&auto=format&fit=crop" alt="Decoración con Globos">
+                <img src="globos1.png" alt="Decoración con Globos">
                 <div class="catalog-overlay">
                     <h3>Globos</h3>
                     <p>Instalaciones artísticas para dar vida al espacio.</p>
@@ -765,7 +804,7 @@ footer {
 
             <!-- Item 7: Adornos -->
             <div class="catalog-card">
-                <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=800&auto=format&fit=crop" alt="Adornos Exclusivos">
+                <img src="adornos1.jpg" alt="Adornos Exclusivos">
                 <div class="catalog-overlay">
                     <h3>Adornos</h3>
                     <p>Detalles únicos que marcan la diferencia.</p>
@@ -824,19 +863,40 @@ footer {
          dorados de redes sociales con nombres.
          ========================================= -->
     <footer>
-        <div class="footer-logo">
+       
+ <div class="footer-logo">
             <!-- REEMPLAZAR SRC POR: src="logo.png" -->
             <a href="index.html">
   <img src="logo.png" alt="Cent'Anni Footer Logo">
+                <p>Equipamiento y Servicios para Eventos</p>
 </a>
             
         </div>
+  <div class="footer-map">
+    <!-- Reemplaza el src por el enlace que copiaste de Google Maps -->
+    <div class="footer-info">
+      <h4>Nuestra Ubicación</h4>
+      <p>Av. Beijing s/n, esq. pje. Chajhura</p>
+        <p>Cochabamba, Bolivia</p>
+      <p>Teléfono: +591 77994002, +591 70350920</p>
+      <p>Horario: Lun - Dom de 8:00 a 20:00</p>
+    </div>
 
-        <div class="footer-info">
-            <p>Equipamiento y Servicios para Eventos</p>
-            <p>Tel: +591 77994002, +591 70350920</p>
-            <p>Email: info@eventoscentanni.com</p>
-        </div>
+    <!-- Columna con tu mapa -->
+    <div class="footer-mapa">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d436.5142425436815!2d-66.17429799964859!3d-17.355197837625212!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2sbo!4v1796352059623!5m2!1ses-419!2sbo" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="strict-origin-when-cross-origin"
+              >
+      </iframe>
+    </div>
+
+  </div>
+  
+    
 
         <div class="footer-social">
             <div class="social-item">
