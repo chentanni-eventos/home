@@ -1,959 +1,1287 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CENT'ANNI | Eventos y Celebraciones</title>
-    
-    <!-- Fuentes Elegantes de Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    
-    <!-- Iconos FontAwesome para redes sociales y whatsapp -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- =========================================================================
+       SECCIÓN: METADATOS Y CONFIGURACIÓN DEL DOCUMENTO
+       Objetivo: Definir la codificación de caracteres, la adaptabilidad móvil
+       (viewport) para dispositivos Android/iPhone/PC, cargar las fuentes de lujo
+       (Playfair Display y Montserrat) y configurar Tailwind CSS.
+       ========================================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CENT'ANNI | Equipamiento y Servicios de Lujo para Eventos</title>
 
-    <style>
-/* =========================================
-           VARIABLES Y ESTILOS GLOBALES
-           Objetivo: Definir la paleta de colores dorada/negra 
-           y asegurar consistencia tipográfica.
-           ========================================= */
-:root {
---gold: #D4AF37;
---gold-light: #F4E5BC;
---gold-dark: #AA8C2C;
---black: #0a0a0a;
---dark-gray: #1a1a1a;
---white: #ffffff;
---font-title: 'Cinzel', serif;
---font-body: 'Lato', sans-serif;
-}
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body {
-    font-family: var(--font-body);
-    background-color: var(--black);
-    color: var(--white);
-    overflow-x: hidden;
-    scroll-behavior: smooth;
-}
-h1, h2, h3 {
-    font-family: var(--font-title);
-    letter-spacing: 2px;
-}
-        h4{
-    font-family: var(--font-title);
-            color: #AA8C2C;
-    letter-spacing: 2px;
-}
-a {
-    text-decoration: none;
-    color: inherit;
-}
-ul {
-    list-style: none;
-}
-/* =========================================
-           BARRA DE NAVEGACIÓN (NAV)
-           Objetivo: Menú fijo superior con logo pequeño.
-           Incluye menú hamburguesa para móviles.
-           ========================================= */
-nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: 80px;
-    background: rgba(10, 10, 10, 0.95);
-    backdrop-filter: blur(10px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 5%;
-    z-index: 1000;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-}
-.nav-logo img {
-    height: 50px; /* Tamaño controlado para loguito.png */
-    object-fit: contain;
-}
-.nav-links {
-    display: flex;
-    gap: 30px;
-}
-.nav-links li a {
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: color 0.3s;
-    position: relative;
-}
-.nav-links li a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background-color: var(--gold);
-    transition: width 0.3s;
-}
-.nav-links li a:hover {
-    color: var(--gold);
-}
-.nav-links li a:hover::after {
-    width: 100%;
-}
-/* Menú Hamburguesa (Móvil) */
-.hamburger {
-    display: none;
-    cursor: pointer;
-    flex-direction: column;
-    gap: 5px;
-}
-.hamburger span {
-    width: 25px;
-    height: 3px;
-    background-color: var(--gold);
-    transition: 0.3s;
-}
-/* =========================================
-           SECCIÓN HOME
-           Objetivo: Impacto visual inicial con fondo fullscreen,
-           logo grande con resplandor y preview de servicios.
-           ========================================= */
-#home {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding-top: 80px;
-    position: relative;
-    /* Fondo con blur elegante */
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('fondo.png');
-    /* NOTA: Reemplaza la URL anterior por: url('fondo.png') */
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
-.home-logo-container {
-    margin-bottom: 20px;
-}
-.home-logo {
-    width: 400pt; /* Tamaño solicitado */
-    max-width: 90%;
-    height: auto;
-    /* Resplandor tenue dorado */
-    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
-    transition: transform 0.5s ease;
-}
-.home-logo:hover {
-    transform: scale(1.02);
-    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
-}
-/* Separador elegante */
-.elegant-separator {
-    width: 150px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin: 30px 0;
-}
-/* Preview de Servicios con Iconos Dorados */
-.services-preview {
-    display: flex;
-    justify-content: center;
-    align-items: center; /* ALINEACIÓN VERTICAL CENTRADA */
-    flex-wrap: wrap;
-    gap: 20px;
-    margin: 20px 0;
-    padding: 0 20px;
-}
-.service-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 120px;
-}
-.service-icon {
-    font-size: 2.5rem;
-    color: var(--gold);
-    margin-bottom: 10px;
-    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
-}
-.service-title {
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--gold-light);
-}
-.vertical-separator {
-    width: 1px;
-    height: 40px;
-    background-color: var(--gold);
-    opacity: 0.5;
-    align-self: center;
-}
-.home-desc {
-    font-size: 1.2rem;
-    margin: 30px 0;
-    font-weight: 300;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-/* Botón Dorado Elegante */
-.btn-gold {
-    padding: 15px 40px;
-    background: linear-gradient(45deg, var(--gold-dark), var(--gold), var(--gold-dark));
-    background-size: 200% auto;
-    color: var(--black);
-    font-family: var(--font-title);
-    font-weight: bold;
-    font-size: 1rem;
-    border: 1px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.4s ease;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
-}
-.btn-gold:hover {
-    background-position: right center;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
-}
-/* =========================================
-           SECCIÓN NOSOTROS
-           Objetivo: Presentar la filosofía de la empresa
-           con fondo difuminado y texto centrado.
-           ========================================= */
-#nosotros {
-    min-height: 80vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 100px 5%;
-    position: relative;
-    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('catalogo.png');
-    /* NOTA: Reemplaza la URL anterior por: url('catalogo.png') */
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
-.nosotros-content {
-    max-width: 900px;
-    text-align: center;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    padding: 60px;
-    background: rgba(10, 10, 10, 0.6);
-    backdrop-filter: blur(5px);
-}
-.nosotros-content h2 {
-    color: var(--gold);
-    font-size: 2.5rem;
-    margin-bottom: 30px;
-}
-.nosotros-content p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #ddd;
-    font-weight: 300;
-}
-/* =========================================
-           SECCIÓN CATÁLOGO
-           Objetivo: Galería interactiva con zoom y movimiento
-           al pasar el cursor sobre los productos.
-           ========================================= */
-#catalogo {
-    padding: 100px 5%;
-    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('catalogo.png');
-    /* NOTA: Reemplaza la URL anterior por: url('catalogo.png') */
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
-.section-title {
-    text-align: center;
-    font-size: 2.5rem;
-    color: var(--gold);
-    margin-bottom: 60px;
-    position: relative;
-}
-.section-title::after {
-    content: '';
-    display: block;
-    width: 80px;
-    height: 3px;
-    background: var(--gold);
-    margin: 15px auto 0;
-}
-.catalog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
-.catalog-card {
-    position: relative;
-    height: 350px;
-    overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    cursor: pointer;
-}
-.catalog-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-/* Efecto de Zoom y Movimiento */
-.catalog-card:hover img {
-    transform: scale(1.15) rotate(2deg);
-}
-.catalog-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 30px 20px;
-    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-    transform: translateY(20px);
-    opacity: 0;
-    transition: all 0.4s ease;
-}
-.catalog-card:hover .catalog-overlay {
-    transform: translateY(0);
-    opacity: 1;
-}
-.catalog-overlay h3 {
-    color: var(--gold);
-    font-size: 1.5rem;
-    margin-bottom: 5px;
-}
-.catalog-overlay p {
-    font-size: 0.9rem;
-    color: #ccc;
-}
-/* =========================================
-           SECCIÓN CONTACTO
-           Objetivo: Formulario funcional y elegante para captar leads.
-           ========================================= */
-#contacto {
-    padding: 100px 5%;
-    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('catalogo.png');
-    /* NOTA: Reemplaza la URL anterior por: url('catalogo.png') */
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    display: flex;
-    justify-content: center;
-}
-.contact-form {
-    width: 100%;
-    max-width: 600px;
-    background: rgba(20, 20, 20, 0.9);
-    padding: 50px;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-}
-.form-group {
-    margin-bottom: 25px;
-}
-.form-group label {
-    display: block;
-    color: var(--gold);
-    margin-bottom: 8px;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-.form-group input, .form-group textarea {
-    width: 100%;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    color: var(--white);
-    font-family: var(--font-body);
-    font-size: 1rem;
-    transition: border-color 0.3s;
-}
-.form-group input:focus, .form-group textarea:focus {
-    outline: none;
-    border-color: var(--gold);
-    background: rgba(255, 255, 255, 0.1);
-}
-.form-group textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-/* =========================================
-           BOTÓN FLOTANTE WHATSAPP
-           Objetivo: Acceso rápido a chat con efecto destellante.
-           Posición ajustable y responsive.
-           ========================================= */
-.whatsapp-float {
-    position: fixed;
-    bottom: 100px;
-    right: 30px;
-    width: 65px;
-    height: 65px;
-    background-color: #25d366;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-    z-index: 1001;
-    transition: transform 0.3s;
-    /* Efecto Destellante */
-    animation: pulse-glow 2s infinite;
-}
-.whatsapp-float:hover {
-    transform: scale(1.1);
-    animation: none; /* Pausa animación al hover para leer tooltip */
-}
-/* Tooltip "CHATEA CON NOSOTROS" */
-.whatsapp-float::before {
-    content: 'CHATEA CON NOSOTROS';
-    position: absolute;
-    right: 80px;
-    background: var(--white);
-    color: var(--black);
-    padding: 8px 15px;
-    border-radius: 5px;
-    font-size: 0.8rem;
-    font-weight: bold;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-}
-.whatsapp-float:hover::before {
-    opacity: 1;
-    visibility: visible;
-    right: 75px;
-}
-@keyframes pulse-glow {
-0% {
-box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
-}
-70% {
-box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
-}
-100% {
-box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-}
-}
-/* =========================================
-           FOOTER
-           Objetivo: Pie de página con datos, logo pequeño y redes.
-           ========================================= */
-footer {
-    background-color: var(--dark-gray);
-    padding: 50px 5% 30px;
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
-}
-        .site-footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  padding: 32px;
-}
-footer-mapa iframe {
-  width: 100px;
-  height: 150px; /* Ajusta la altura a tu gusto */
-  border-radius: 10px;
-  display: block;
-}
+  <!-- Carga de Google Fonts: Playfair Display (títulos elegantes) y Montserrat (textos limpios) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-/* En celulares se apilan uno debajo del otro */
-@media (max-width: 768px) {
-  .footer-contenedor {
-    grid-template-columns: 1fr;
-  }
-}
+  <!-- Carga de Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Configuración personalizada de Tailwind para paleta de colores y tipografías -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              light: '#F3E5AB',
+              DEFAULT: '#D4AF37',
+              dark: '#997A15',
+              champagne: '#E6C775'
+            },
+            obsidian: {
+              DEFAULT: '#08080A',
+              card: '#111115',
+              overlay: 'rgba(8, 8, 10, 0.72)'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
 
-.footer-map iframe {
-  width: 100%;
-  height: 150px;
-  border: 0;
-  border-radius: 8px;
-    position: center;
-}
+  <!-- =========================================================================
+       SECCIÓN: ESTILOS PERSONALIZADOS Y ANIMACIONES (CSS)
+       Objetivo: Crear los efectos visuales exclusivos como el resplandor dorado
+       del logo, el efecto Ken Burns (zoom y movimiento) para el slideshow del
+       catálogo, el efecto destellante de WhatsApp y los fondos fullscreen con blur.
+       ========================================================================= -->
+  <style>
+    :root {
+      --accent-gold: #D4AF37;
+      --accent-gold-light: #F3E5AB;
+    }
 
-@media (max-width: 768px) {
-  .site-footer {
-    grid-template-columns: 1fr;
-  }
-}
-.footer-logo img {
-    height: 55pt; /* Tamaño solicitado */
-    object-fit: contain;
-}
-.footer-info {
-    flex: 1;
-    min-width: 250px;
-    text-align: center;
-}
-.footer-info h4 {
-    color: var(--gold);
-    margin-bottom: 10px;
-    font-family: var(--font-title);
-}
-.footer-info p {
-    font-size: 0.9rem;
-    color: #aaa;
-    margin-bottom: 5px;
-}
-.footer-social {
-    display: flex;
-    gap: 25px;
-    justify-content: center;
-}
-.social-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-.social-item i {
-    font-size: 1.8rem;
-    color: var(--gold);
-    transition: transform 0.3s, color 0.3s;
-}
-.social-item span {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #aaa;
-}
-.social-item:hover i {
-    transform: translateY(-5px);
-    color: var(--gold-light);
-    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
-}
+    body {
+      background-color: #08080A;
+      color: #F5F5F0;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
 
-/* =========================================
-           RESPONSIVE DESIGN
-           Objetivo: Adaptación perfecta a móviles y tablets.
-           ========================================= */
-@media (max-width: 992px) {
-.home-logo {
-    width: 300pt;
-}
-.nosotros-content {
-    padding: 40px 20px;
-}
-.nosotros-content h2 {
-    font-size: 2rem;
-}
-}
+    /* Fondo Fullscreen con Blur Tenue Elegante */
+    .fullscreen-bg-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
 
-@media (max-width: 768px) {
-/* NAV Responsive */
-.hamburger {
-    display: flex;
-}
-.nav-links {
-    position: fixed;
-    top: 80px;
-    left: -100%;
-    width: 100%;
-    height: calc(100vh - 80px);
-    background: rgba(10, 10, 10, 0.98);
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: left 0.4s ease;
-}
-.nav-links.active {
-    left: 0;
-}
-.nav-links li a {
-    font-size: 1.5rem;
-}
-/* HOME Responsive */
-.home-logo {
-    width: 250pt;
-}
-.services-preview {
-    gap: 0.1px;
-}
-.vertical-separator {
-    display: none;
-} /* Ocultar separadores verticales en móvil */
-.service-item {
-    width: 45%; /* Dos columnas en móvil */
-    margin-bottom: 20px;
-}
-.home-desc {
-    font-size: 1rem;
-    padding: 0 20px;
-}
-/* FOOTER Responsive */
-footer {
-    flex-direction: column;
-    text-align: center;
-}
-.footer-logo {
-    margin-bottom: 20px;
-}
-/* WHATSAPP Responsive Movable */
-            /* En móvil permitimos que el usuario lo mueva si es necesario, 
-               pero por defecto se mantiene fijo abajo derecha para UX */
-.whatsapp-float {
-    width: 55px;
-    height: 55px;
-    font-size: 28px;
-    bottom: 20px;
-    right: 20px;
-}
-.whatsapp-float::before {
-    display: none; /* Ocultar tooltip en móvil para no tapar contenido */
-}
-}
+    .fullscreen-bg-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(2px) brightness(0.8) contrast(1);
+      transform: scale(1.06); /* Evita bordes blancos producidos por el blur */
+      transition: opacity 0.8s ease-in-out;
+    }
 
-@media (max-width: 457px) {
-.home-logo {
-    width: 200pt;
-}
-.service-item {
-    width: 100%;
-} /* Una columna en pantallas muy pequeñas */
-.contact-form {
-    padding: 30px 20px;
-}
-}
-</style>
+    /* Viñeta oscura elegante sobre el fondo */
+    .fullscreen-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at center, rgba(10, 10, 12, 0.38) 0%, rgba(5, 5, 7, 0.86) 100%);
+      pointer-events: none;
+    }
+
+    /* Resplandor dorado tenue para la imagen logo.png en HOME */
+    .logo-gold-glow {
+      width: 400pt;
+      max-width: 82vw; /* Responsivo en pantallas móviles sin perder proporciones */
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.45)) drop-shadow(0 0 38px rgba(243, 229, 171, 0.22));
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    .logo-gold-glow:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.65)) drop-shadow(0 0 48px rgba(243, 229, 171, 0.35));
+    }
+
+    /* Barra separadora dorada degradada */
+    .gold-divider-bar {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #D4AF37 25%, #F3E5AB 50%, #D4AF37 75%, transparent 100%);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Separador vertical dorado entre íconos de preview */
+    .gold-vertical-sep {
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, #D4AF37 50%, transparent 100%);
+    }
+
+    /* Efecto Ken Burns (Zoom suave y movimiento panorámico) para el Slideshow */
+    @keyframes kenBurnsZoom {
+      0% {
+        transform: scale(1.0) translate(0%, 0%);
+      }
+      50% {
+        transform: scale(1.12) translate(-1.5%, -1%);
+      }
+      100% {
+        transform: scale(1.05) translate(1%, -1.5%);
+      }
+    }
+
+    .ken-burns-active {
+      animation: kenBurnsZoom 12s ease-in-out infinite alternate;
+    }
+
+    /* Efecto destellante y pulso luminoso para el botón flotante de WhatsApp */
+    @keyframes whatsappFlash {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.75), 0 0 20px rgba(212, 175, 55, 0.6);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 32px rgba(255, 255, 255, 0.9);
+        transform: scale(1.07);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        transform: translateX(-150%) rotate(25deg);
+      }
+      60%, 100% {
+        transform: translateX(200%) rotate(25deg);
+      }
+    }
+
+    .whatsapp-flash-btn {
+      animation: whatsappFlash 2.2s infinite ease-in-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .whatsapp-flash-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.75), transparent);
+      animation: shimmerSweep 2.8s infinite;
+      pointer-events: none;
+    }
+
+    /* Secciones continuas accesibles vía scroll vertical con compensación del menú fijo */
+    .scroll-section {
+      display: flex;
+      scroll-margin-top: 5rem;
+    }
+
+    /* Estilizado de iconos vectoriales personalizables */
+    /* Estilizado de iconos vectoriales en oro clásico fijo (#D4AF37) */
+    .custom-gold-icon svg {
+      stroke: #D4AF37;
+      transition: transform 0.35s ease;
+    }
+
+    .preview-item:hover .custom-gold-icon svg {
+      stroke: #D4AF37;
+      transform: translateY(-4px) scale(1.08);
+    }
+
+    /* Estilos de alto contraste y visibilidad garantizada para los botones de categorías del Slideshow */
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(12, 12, 15, 0.92);
+      color: #F5E6B8;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      padding: 0.55rem 1.15rem;
+      border-radius: 9999px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      position: relative;
+      z-index: 20;
+    }
+
+    .cat-pill:hover {
+      border-color: #F5E6B8;
+      background-color: rgba(212, 175, 55, 0.22);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .cat-pill.active {
+      background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #F3E5AB 100%);
+      color: #0A0A0A;
+      border-color: #F5E6B8;
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.65);
+    }
+
+    /* =========================================================================
+       ESTILOS DE LA BARRA DE NAVEGACIÓN: TRANSPARENTE EN HOME / SÓLIDA EN OTRAS
+       ========================================================================= */
+    #main-header {
+      transition: background-color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+    }
+
+    #main-header.nav-transparent {
+      background-color: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-bottom-color: transparent !important;
+    }
+  </style>
 </head>
-<body>
 
-    <!-- =========================================
-         BARRA DE NAVEGACIÓN
-         Contiene el logo pequeño a la izquierda y 
-         enlaces a las secciones. En móvil se convierte
-         en menú hamburguesa desplegable.
-         ========================================= -->
-    <nav>
-        <div class="nav-logo">
-            <!-- REEMPLAZAR SRC POR: src="loguito.png" -->
-            <a href="index.html">
-  <img src="loguito.png" alt="Cent'Anni Logo Pequeño">
-</a>
-            
-            <a href="index.html" class="seccion-home"> </a>
-        </div>
-        
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home" onclick="closeMenu()">Home</a></li>
-            <li><a href="#nosotros" onclick="closeMenu()">Nosotros</a></li>
-            <li><a href="#catalogo" onclick="closeMenu()">Catálogo</a></li>
-            <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
-        </ul>
+<body class="min-h-screen flex flex-col justify-between selection:bg-gold selection:text-obsidian">
 
-        <div class="hamburger" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
+  <!-- =========================================================================
+       SECCIÓN: CAPA DE FONDO FULLSCREEN DINÁMICA CON DESENFOQUE (BLUR)
+       ========================================================================= -->
+  <div class="fullscreen-bg-layer" aria-hidden="true">
+    <img
+      id="dynamic-bg-image"
+      src="fondo.png"
+      alt="Fondo elegante de eventos CENT'ANNI"
+      onerror="handleBgFallback(this)"
+    />
+  </div>
+  <div class="fullscreen-vignette" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       SECCIÓN: BARRA DE NAVEGACIÓN PRINCIPAL (NAV)
+       Objetivo: Proveer navegación fija en la parte superior. En HOME es
+       totalmente transparente; en NOSOTROS, CATÁLOGO y CONTACTO tiene fondo
+       oscuro translúcido. Los nombres del menú son dorados.
+       ========================================================================= -->
+  <header id="main-header" class="nav-transparent fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-gold/25 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between" aria-label="Navegación principal">
+      
+      <!-- Logotipo izquierdo: "loguito.png" con respaldo SVG elegante -->
+      <a href="#home" onclick="navigateToSection('home'); return false;" class="flex items-center gap-3 group focus:outline-none">
+        <img
+          src="loguito.png"
+          alt="CENT'ANNI Logo"
+          class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          onerror="this.style.display='none'; document.getElementById('nav-logo-fallback').classList.remove('hidden');"
+        />
+        <!-- Fallback SVG dorado en caso de que loguito.png no esté en la carpeta local -->
+        <div id="nav-logo-fallback" class="hidden flex items-center gap-2.5">
+          <svg class="w-9 h-9 text-gold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="32" cy="32" r="28" stroke="#D4AF37" stroke-width="1.5" />
+            <circle cx="32" cy="32" r="23" stroke="#F3E5AB" stroke-dasharray="3 3" stroke-width="1" />
+            <path d="M22 24L32 16L42 24M20 42H44M24 42V28L32 34L40 28V42" stroke="#D4AF37" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.22em] text-gold font-semibold">CENT'ANNI</span>
         </div>
+      </a>
+
+      <!-- Menú de navegación para Escritorio (PC / Tablet grande) - Nombres en dorado -->
+      <ul class="hidden md:flex items-center space-x-8 lg:space-x-10">
+        <li>
+          <a
+            href="#home"
+            onclick="navigateToSection('home'); return false;"
+            data-nav-section="home"
+            class="nav-link active text-xs lg:text-sm tracking-[0.22em] uppercase font-medium py-2 border-b-2 border-gold text-gold-light transition-all duration-300"
+          >
+            HOME
+          </a>
+        </li>
+        <li>
+          <a
+            href="#nosotros"
+            onclick="navigateToSection('nosotros'); return false;"
+            data-nav-section="nosotros"
+            class="nav-link text-xs lg:text-sm tracking-[0.22em] uppercase font-medium py-2 border-b-2 border-transparent text-gold hover:text-gold-light transition-all duration-300"
+          >
+            NOSOTROS
+          </a>
+        </li>
+        <li>
+          <a
+            href="#catalogo"
+            onclick="navigateToSection('catalogo'); return false;"
+            data-nav-section="catalogo"
+            class="nav-link text-xs lg:text-sm tracking-[0.22em] uppercase font-medium py-2 border-b-2 border-transparent text-gold hover:text-gold-light transition-all duration-300"
+          >
+            CATÁLOGO
+          </a>
+        </li>
+        <li>
+          <a
+            href="#contacto"
+            onclick="navigateToSection('contacto'); return false;"
+            data-nav-section="contacto"
+            class="nav-link text-xs lg:text-sm tracking-[0.22em] uppercase font-medium py-2 border-b-2 border-transparent text-gold hover:text-gold-light transition-all duration-300"
+          >
+            CONTACTO
+          </a>
+        </li>
+      </ul>
+
+      <!-- Botón Menú Hamburguesa para Móviles (Android / iPhone) -->
+      <button
+        id="mobile-menu-btn"
+        onclick="toggleMobileMenu()"
+        class="md:hidden p-3 rounded-lg text-gold hover:bg-gold/10 focus:outline-none transition-colors"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+      >
+        <svg id="hamburger-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="close-menu-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
     </nav>
 
-    <!-- =========================================
-         SECCIÓN HOME
-         Fondo fullscreen con blur, logo grande con 
-         resplandor, iconos de servicios separados por 
-         líneas doradas y botón CTA al catálogo.
-         ========================================= -->
-    <section id="home">
-        <div class="home-logo-container">
-            <!-- REEMPLAZAR SRC POR: src="logo.png" -->
-            <img src="logo.png" alt="Cent'Anni Logo Principal" class="home-logo">
+    <!-- Panel desplegable del Menú Hamburguesa Móvil - Nombres en dorado -->
+    <div id="mobile-menu-drawer" class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-gold/30 px-6 py-5">
+      <ul class="flex flex-col space-y-4 text-center">
+        <li>
+          <a
+            href="#home"
+            onclick="navigateToSection('home'); toggleMobileMenu(); return false;"
+            data-nav-section-mobile="home"
+            class="block w-full py-2.5 text-sm tracking-[0.25em] uppercase text-gold-light font-semibold border-b border-gold/15"
+          >
+            HOME
+          </a>
+        </li>
+        <li>
+          <a
+            href="#nosotros"
+            onclick="navigateToSection('nosotros'); toggleMobileMenu(); return false;"
+            data-nav-section-mobile="nosotros"
+            class="block w-full py-2.5 text-sm tracking-[0.25em] uppercase text-gold hover:text-gold-light border-b border-gold/15"
+          >
+            NOSOTROS
+          </a>
+        </li>
+        <li>
+          <a
+            href="#catalogo"
+            onclick="navigateToSection('catalogo'); toggleMobileMenu(); return false;"
+            data-nav-section-mobile="catalogo"
+            class="block w-full py-2.5 text-sm tracking-[0.25em] uppercase text-gold hover:text-gold-light border-b border-gold/15"
+          >
+            CATÁLOGO
+          </a>
+        </li>
+        <li>
+          <a
+            href="#contacto"
+            onclick="navigateToSection('contacto'); toggleMobileMenu(); return false;"
+            data-nav-section-mobile="contacto"
+            class="block w-full py-2.5 text-sm tracking-[0.25em] uppercase text-gold hover:text-gold-light"
+          >
+            CONTACTO
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       CONTENEDOR PRINCIPAL DE LAS SECCIONES EN FLUJO VERTICAL CONTINUO (MAIN)
+       ========================================================================= -->
+  <main class="flex-grow pt-20 flex flex-col">
+
+    <!-- =======================================================================
+         SECCIÓN 1: HOME
+         ======================================================================= -->
+    <section id="home" class="scroll-section min-h-[calc(100vh-5rem)] flex-col items-center justify-evenly px-4 sm:px-8 py-8 sm:py-10 text-center">
+      <div class="max-w-6xl w-full mx-auto flex flex-col items-center justify-evenly gap-6 sm:gap-8">
+
+        <!-- 1. Logo Principal ("logo.png") con tamaño 400pt y resplandor tenue -->
+        <div class="flex flex-col items-center justify-center">
+          <img
+            src="logo.png"
+            alt="CENT'ANNI Equipamiento para Eventos"
+            class="logo-gold-glow mx-auto"
+            onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').classList.remove('hidden');"
+          />
+          <!-- Fallback SVG Ornamental de Lujo a escala equivalente (400pt) si no se encuentra logo.png -->
+          <div id="hero-logo-fallback" class="hidden logo-gold-glow flex flex-col items-center justify-center py-4">
+            <svg class="w-48 sm:w-64 md:w-80 h-auto mb-2" viewBox="0 0 320 140" fill="none">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F3E5AB" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#997A15" />
+                </linearGradient>
+              </defs>
+              <!-- Corona / Ornamento superior -->
+              <path d="M125 45 L142 25 L160 40 L178 25 L195 45" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="160" cy="18" r="3" fill="#F3E5AB"/>
+              <circle cx="142" cy="20" r="2" fill="#D4AF37"/>
+              <circle cx="178" cy="20" r="2" fill="#D4AF37"/>
+              <!-- Arco clásico -->
+              <path d="M60 65 Q160 35 260 65" stroke="url(#goldGrad)" stroke-width="1.2" fill="none"/>
+              <text x="160" y="102" text-anchor="middle" fill="url(#goldGrad)" font-family="'Playfair Display', serif" font-size="38" font-weight="700" letter-spacing="8">CENT'ANNI</text>
+              <text x="160" y="124" text-anchor="middle" fill="#F3E5AB" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="6">EVENTOS &amp; ALQUILER DE LUJO</text>
+            </svg>
+          </div>
         </div>
 
-        <div class="elegant-separator"></div>
+        <!-- 2. Barra Elegante Separadora Dorada -->
+        <div class="w-64 sm:w-96 md:w-[32rem] gold-divider-bar mx-auto" role="separator"></div>
 
-        <div class="services-preview">
-            <div class="service-item">
-               
-                <span class="service-title"><img src="silla.png" width="50" height="auto" alt=""/><br>Sillas</span> 
-            </div>
-            <div class="vertical-separator"></div>
-            
-            <div class="service-item">
-                <span class="service-title"><img src="mesa.png" width="70" height="auto" alt=""/><br>Mesas</span>
-            </div>
-            <div class="vertical-separator"></div>
+        <!-- 3. Breve Descripción / Eslogan en tipografía Montserrat elegante -->
+        <p class="font-sans font-light text-gold-light text-base sm:text-xl md:text-2xl tracking-[0.26em] uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] px-2">
+          "DEJA TU EVENTO EN NUESTRAS MANOS..."
+        </p>
 
-            <div class="service-item">
-                <span class="service-title"><img src="toldo.png" width="80" height="auto" alt=""/><br>Toldos</span>
-            </div>
-            <div class="vertical-separator"></div>
+        <!-- 4. Image Preview con Íconos Vectoriales en Oro Clásico y Separadores Verticales -->
+        <div class="w-full max-w-5xl bg-obsidian/55 backdrop-blur-md border border-gold/25 rounded-2xl px-3 py-5 sm:px-6 sm:py-6 shadow-[0_10px_40px_rgba(0,0,0,0.65)]">
+          <div class="grid grid-cols-3 md:flex md:flex-row items-center justify-evenly gap-y-6 gap-x-2 md:gap-0">
 
-            <div class="service-item">
-                <span class="service-title"><img src="flores.png" width="60" height="auto" alt=""/><br>Flores</span>
-            </div>
-            <div class="vertical-separator"></div>
+            <!-- Ítem 1: SILLAS -->
+            <button onclick="goToCatalogCategory('Sillas')" class="preview-item group flex flex-col items-center justify-center px-2 sm:px-4 focus:outline-none">
+              <div class="custom-gold-icon w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center mb-2.5">
+                <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 8H33V25H15V8Z" />
+                  <path d="M19 8V25M24 8V25M29 8V25" />
+                  <path d="M15 14H33M15 19H33" />
+                  <path d="M13 25H35L37 29H11L13 25Z" />
+                  <path d="M14 29V42M34 29V42M17 29V39M31 29V39" />
+                </svg>
+              </div>
+              <span class="text-[11px] sm:text-xs tracking-[0.2em] font-medium text-gold-light group-hover:text-white transition-colors">SILLAS</span>
+            </button>
 
-            <div class="service-item">
-                <span class="service-title"><img src="vajilla.png" width="60" height="auto" alt=""/><br>Vajilla</span>
-            </div>
-            <div class="vertical-separator"></div>
+            <div class="hidden md:block h-14 gold-vertical-sep"></div>
 
-            
-            <div class="service-item">
-                <span class="service-title"><img src="globos.png" width="60" height="auto" alt=""/><br>Globos</span>
-            </div>
-           
+            <!-- Ítem 2: MESAS -->
+            <button onclick="goToCatalogCategory('Mesas')" class="preview-item group flex flex-col items-center justify-center px-2 sm:px-4 focus:outline-none">
+              <div class="custom-gold-icon w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center mb-2.5">
+                <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="24" cy="17" rx="18" ry="5" />
+                  <path d="M6 17V20C6 22.76 14.06 25 24 25C33.94 25 42 22.76 42 20V17" />
+                  <path d="M24 25V39" />
+                  <path d="M15 41C18 39 30 39 33 41" />
+                </svg>
+              </div>
+              <span class="text-[11px] sm:text-xs tracking-[0.2em] font-medium text-gold-light group-hover:text-white transition-colors">MESAS</span>
+            </button>
+
+            <div class="hidden md:block h-14 gold-vertical-sep"></div>
+
+            <!-- Ítem 3: TOLDOS -->
+            <button onclick="goToCatalogCategory('Toldos')" class="preview-item group flex flex-col items-center justify-center px-2 sm:px-4 focus:outline-none">
+              <div class="custom-gold-icon w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center mb-2.5">
+                <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 7L6 21H42L24 7Z" />
+                  <path d="M24 7L16 21M24 7L32 21" />
+                  <path d="M6 21C9 24 12 24 15 21C18 24 21 24 24 21C27 24 30 24 33 21C36 24 39 24 42 21" />
+                  <path d="M9 22V41M39 22V41M9 30Q15 26 16 41M39 30Q33 26 32 41" />
+                </svg>
+              </div>
+              <span class="text-[11px] sm:text-xs tracking-[0.2em] font-medium text-gold-light group-hover:text-white transition-colors">TOLDOS</span>
+            </button>
+
+            <div class="hidden md:block h-14 gold-vertical-sep"></div>
+
+            <!-- Ítem 4: FLORES -->
+            <button onclick="goToCatalogCategory('Flores')" class="preview-item group flex flex-col items-center justify-center px-2 sm:px-4 focus:outline-none">
+              <div class="custom-gold-icon w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center mb-2.5">
+                <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="24" cy="17" r="4" />
+                  <path d="M24 13C24 8 29 8 29 13C34 13 34 18 29 18C34 22 29 26 26 22C24 26 20 26 22 22C17 24 14 19 19 17C15 14 19 9 24 13Z" />
+                  <path d="M24 24V41" />
+                  <path d="M24 33C19 33 16 29 16 29C20 28 23 30 24 33Z" />
+                  <path d="M24 36C29 36 32 32 32 32C28 31 25 33 24 36Z" />
+                </svg>
+              </div>
+              <span class="text-[11px] sm:text-xs tracking-[0.2em] font-medium text-gold-light group-hover:text-white transition-colors">FLORES</span>
+            </button>
+
+            <div class="hidden md:block h-14 gold-vertical-sep"></div>
+
+            <!-- Ítem 5: VAJILLA -->
+            <button onclick="goToCatalogCategory('ADORNOS Y MÁS...')" class="preview-item group flex flex-col items-center justify-center px-2 sm:px-4 focus:outline-none">
+              <div class="custom-gold-icon w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center mb-2.5">
+                <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="20" cy="26" r="12" />
+                  <circle cx="20" cy="26" r="7" />
+                  <path d="M35 10H41L40 21C39.8 23.5 36.2 23.5 36 21L35 10Z" />
+                  <path d="M38 23V38M34 38H42" />
+                </svg>
+              </div>
+              <span class="text-[11px] sm:text-xs tracking-[0.2em] font-medium text-gold-light group-hover:text-white transition-colors">VAJILLA</span>
+            </button>
+
+            <div class="hidden md:block h-14 gold-vertical-sep"></div>
+
+            <!-- Ítem 6: ADORNOS -->
+            <button onclick="goToCatalogCategory('ADORNOS Y MÁS...')" class="preview-item group flex flex-col items-center justify-center px-2 sm:px-4 focus:outline-none">
+              <div class="custom-gold-icon w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center mb-2.5">
+                <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 8V40" />
+                  <path d="M18 40H30" />
+                  <path d="M14 18C14 23 18 25 24 25C30 25 34 23 34 18" />
+                  <path d="M14 14V18M34 14V18M24 6L25.5 9L24 11L22.5 9L24 6Z" />
+                  <path d="M14 10L15 12L14 13.5L13 12L14 10ZM34 10L35 12L34 13.5L33 12L34 10Z" />
+                </svg>
+              </div>
+              <span class="text-[11px] sm:text-xs tracking-[0.2em] font-medium text-gold-light group-hover:text-white transition-colors">ADORNOS</span>
+            </button>
+
+          </div>
         </div>
 
-        <p class="home-desc">Deja tu evento en nuestras manos...</p>
+        <!-- 5. Botón Elegante Dorado hacia el Catálogo -->
+        <div class="pt-1">
+          <a
+            href="#catalogo"
+            onclick="navigateToSection('catalogo'); return false;"
+            class="group relative inline-flex items-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-semibold text-xs sm:text-sm tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(212,175,55,0.45)] hover:shadow-[0_0_38px_rgba(243,229,171,0.75)] transition-all duration-300 transform hover:-translate-y-0.5"
+          >
+            <span>EXPLORAR CATÁLOGO</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
 
-        <button class="btn-gold" onclick="document.getElementById('catalogo').scrollIntoView({behavior: 'smooth'})">
-            Ver Catálogo
-        </button>
+      </div>
     </section>
 
-    <!-- =========================================
-         SECCIÓN NOSOTROS
-         Descripción de la empresa sobre fondo 
-         difuminado para mantener la elegancia.
-         ========================================= -->
-    <section id="nosotros">
-        <div class="nosotros-content">
-            <h2>Nosotros</h2>
-            <p>
-                SOMOS UNA EMPRESA QUE PROVEE EQUIPAMIENTO Y SERVICIOS PARA TODO TIPO DE EVENTOS Y CELEBRACIONES.<br><br>
-                EN CENT'ANNI CONVERTIMOS TU EVENTO EN UNA EXPERIENCIA MEMORABLE. NUESTRO EQUIPO ESPECIALIZADO PROVEE, DISEÑA, PLANIFICA Y COORDINA EVENTOS EXCLUSIVOS CUIDANDO CADA DETALLE PARA OFRECER AMBIENTES ELEGANTES, SOFISTICADOS Y PERSONALIZADOS PARA CADA OCASIÓN.
-            </p>
-        </div>
-    </section>
-
-    <!-- =========================================
-         SECCIÓN CATÁLOGO
-         Grid de productos con efectos hover de zoom
-         y rotación suave. Cada tarjeta tiene overlay
-         con título y descripción breve.
-         ========================================= -->
-    <section id="catalogo">
-        <h2 class="section-title">Nuestro Catálogo</h2>
+    <!-- =======================================================================
+         SECCIÓN 2: NOSOTROS
+         ======================================================================= -->
+    <section id="nosotros" class="scroll-section min-h-[calc(100vh-5rem)] flex-col items-center justify-center px-4 sm:px-8 py-14 border-t border-gold/15">
+      <div class="max-w-4xl w-full mx-auto bg-obsidian/70 backdrop-blur-lg border border-gold/35 rounded-3xl p-7 sm:p-12 md:p-16 shadow-[0_20px_60px_rgba(0,0,0,0.85)] text-center relative overflow-hidden">
         
-        <div class="catalog-grid">
-            <!-- Item 1: Mesas -->
-            <div class="catalog-card">
-                <img src="silla1.jpeg" alt="Mesas Elegantes">
-                <div class="catalog-overlay">
-                    <h3>Mesas</h3>
-                    <p>Diseños exclusivos para banquetes y recepciones.</p>
-                </div>
-            </div>
-
-            <!-- Item 2: Sillas -->
-            <div class="catalog-card">
-                <img src="mesa1.jpeg" alt="Sillas Tiffany">
-                <div class="catalog-overlay">
-                    <h3>Sillas</h3>
-                    <p>Comodidad y estilo en cada asiento.</p>
-                </div>
-            </div>
-
-            <!-- Item 3: Toldos -->
-            <div class="catalog-card">
-                <img src="toldo1.jpg" alt="Toldos Premium">
-                <div class="catalog-overlay">
-                    <h3>Toldos</h3>
-                    <p>Estructuras resistentes con acabados de lujo.</p>
-                </div>
-            </div>
-
-            <!-- Item 4: Flores -->
-            <div class="catalog-card">
-                <img src="flores1.jpg" alt="Arreglos Florales">
-                <div class="catalog-overlay">
-                    <h3>Flores</h3>
-                    <p>Arreglos naturales que embellecen tu celebración.</p>
-                </div>
-            </div>
-
-            <!-- Item 5: Vajilla -->
-            <div class="catalog-card">
-                <img src="vajilla1.jpg" alt="Vajilla Fina">
-                <div class="catalog-overlay">
-                    <h3>Vajilla</h3>
-                    <p>Porcelana y cristalería de alta gama.</p>
-                </div>
-            </div>
-
-            <!-- Item 6: Globos -->
-            <div class="catalog-card">
-                <img src="globos1.png" alt="Decoración con Globos">
-                <div class="catalog-overlay">
-                    <h3>Globos</h3>
-                    <p>Instalaciones artísticas para dar vida al espacio.</p>
-                </div>
-            </div>
-
-            <!-- Item 7: Adornos -->
-            <div class="catalog-card">
-                <img src="adornos1.jpg" alt="Adornos Exclusivos">
-                <div class="catalog-overlay">
-                    <h3>Adornos</h3>
-                    <p>Detalles únicos que marcan la diferencia.</p>
-                </div>
-            </div>
+        <div class="flex items-center justify-center gap-4 mb-6">
+          <span class="h-[1px] w-12 sm:w-20 bg-gold/60"></span>
+          <span class="text-gold text-xs tracking-[0.35em] uppercase font-semibold">EXCELENCIA &amp; DISTINCIÓN</span>
+          <span class="h-[1px] w-12 sm:w-20 bg-gold/60"></span>
         </div>
+
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-gold-light tracking-[0.14em] uppercase mb-6">
+          SOBRE CENT'ANNI
+        </h2>
+
+        <div class="w-48 gold-divider-bar mx-auto mb-8"></div>
+
+        <div class="space-y-6 text-gray-100 font-light text-sm sm:text-base md:text-lg leading-relaxed tracking-[0.08em] uppercase">
+          <p class="font-medium text-gold-light">
+            SOMOS UNA EMPRESA QUE PROVEE EQUIPAMIENTO Y SERVICIOS PARA TODO TIPO DE EVENTOS Y CELEBRACIONES.
+          </p>
+          <p>
+            EN CENT'ANNI CONVERTIMOS TÚ EVENTO EN UNA EXPERIENCIA MEMORABLE. NUESTRO EQUIPO ESPECIALIZADO PROVEE, DISEÑA, PLANIFICA Y COORDINA EVENTOS EXCLUSIVOS CUIDANDO CADA DETALLE PARA OFRECER AMBIENTES ELEGANTES, SOFISTICADOS Y PERSONALIZADOS PARA CADA OCASIÓN.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10 pt-8 border-t border-gold/20">
+          <div class="p-3">
+            <p class="font-serif text-gold text-2xl mb-1">100%</p>
+            <p class="text-xs tracking-[0.2em] text-gray-300 uppercase">DISEÑO PERSONALIZADO</p>
+          </div>
+          <div class="p-3 border-y sm:border-y-0 sm:border-x border-gold/20">
+            <p class="font-serif text-gold text-2xl mb-1">PREMIUM</p>
+            <p class="text-xs tracking-[0.2em] text-gray-300 uppercase">MOBILIARIO DE GALA</p>
+          </div>
+          <div class="p-3">
+            <p class="font-serif text-gold text-2xl mb-1">INTEGRAL</p>
+            <p class="text-xs tracking-[0.2em] text-gray-300 uppercase">COORDINACIÓN TOTAL</p>
+          </div>
+        </div>
+
+      </div>
     </section>
 
-    <!-- =========================================
-         SECCIÓN CONTACTO
-         Formulario con campos validados visualmente
-         para capturar datos de clientes potenciales.
-         ========================================= -->
-    <section id="contacto">
-        <div class="contact-form">
-            <h2 class="section-title" style="margin-bottom: 40px;">Contáctanos</h2>
-            
-            <form action="#" method="POST">
-                <div class="form-group">
-                    <label for="nombre">Nombre Completo</label>
-                    <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre">
-                </div>
+    <!-- =======================================================================
+         SECCIÓN 3: CATÁLOGO
+         ======================================================================= -->
+    <section id="catalogo" class="scroll-section min-h-[calc(100vh-5rem)] flex-col items-center justify-center px-4 sm:px-8 py-14 border-t border-gold/15">
+      <div class="max-w-6xl w-full mx-auto flex flex-col items-center">
 
-                <div class="form-group">
-                    <label for="telefono">Número de Teléfono</label>
-                    <input type="tel" id="telefono" name="telefono" required placeholder="+XX XXX XXX XXXX">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Correo Electrónico</label>
-                    <input type="email" id="email" name="email" required placeholder="tu@email.com">
-                </div>
-
-                <div class="form-group">
-                    <label for="observacion">Observaciones</label>
-                    <textarea id="observacion" name="observacion" placeholder="Cuéntanos sobre tu evento..."></textarea>
-                </div>
-
-                <button type="submit" class="btn-gold" style="width: 100%;">Enviar Consulta</button>
-            </form>
+        <div class="text-center mb-6 relative z-20">
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-gold-light tracking-[0.16em] uppercase">
+            CATÁLOGO EXCLUSIVO
+          </h2>
+          <div class="w-40 gold-divider-bar mx-auto mt-3 mb-4"></div>
+          <p class="text-xs sm:text-sm text-gray-300 tracking-[0.15em] uppercase">
+            SELECCIONA UNA CATEGORÍA O DISFRUTA DE NUESTRA GALERÍA EN MOVIMIENTO
+          </p>
         </div>
+
+        <div
+          id="catalog-filters"
+          role="tablist"
+          aria-label="Categorías del catálogo"
+          class="relative z-20 w-full max-w-5xl flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-3 sm:p-4 mb-6 rounded-2xl bg-[#0A0A0C]/90 backdrop-blur-md border border-gold/45 shadow-[0_10px_30px_rgba(0,0,0,0.85)]"
+        >
+          <button type="button" onclick="filterCatalog('SILLAS')" class="cat-pill active text-[11px] sm:text-xs">SILLAS</button>
+          <button type="button" onclick="filterCatalog('MESAS')" class="cat-pill text-[11px] sm:text-xs">MESAS</button>
+          <button type="button" onclick="filterCatalog('TOLDOS')" class="cat-pill text-[11px] sm:text-xs">TOLDOS</button>
+          <button type="button" onclick="filterCatalog('FLORES')" class="cat-pill text-[11px] sm:text-xs">FLORES</button>
+          <button type="button" onclick="filterCatalog('GLOBOS')" class="cat-pill text-[11px] sm:text-xs">GLOBOS</button>
+          <button type="button" onclick="filterCatalog('ADORNOS Y MÁS...')" class="cat-pill text-[11px] sm:text-xs">ADORNOS Y MÁS...</button>
+        </div>
+
+        <div class="relative z-10 w-full max-w-5xl bg-obsidian/80 backdrop-blur-md border border-gold/35 rounded-3xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.9)]">
+          <div class="relative w-full h-[320px] sm:h-[440px] md:h-[520px] overflow-hidden bg-black">
+            <img
+              id="slideshow-image"
+              src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80"
+              alt="Equipamiento CENT'ANNI"
+              class="w-full h-full object-cover ken-burns-active"
+              onerror="this.src='https://placehold.co/1200x700/111115/D4AF37?text=CENT%27ANNI+Eventos'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
+
+            <div class="absolute top-4 left-4 sm:top-6 sm:left-6 bg-obsidian/80 backdrop-blur-md border border-gold/40 px-4 py-1.5 rounded-full">
+              <span id="slideshow-category-badge" class="text-[11px] sm:text-xs tracking-[0.25em] text-gold-light font-semibold uppercase">
+                MESAS
+              </span>
+            </div>
+
+            <div class="absolute top-4 right-4 sm:top-6 sm:right-6 bg-obsidian/80 backdrop-blur-md border border-gold/30 px-3.5 py-1.5 rounded-full">
+              <span id="slideshow-counter" class="text-xs tracking-widest text-gray-200 font-medium">1 / 14</span>
+            </div>
+
+            <button
+              onclick="prevSlide()"
+              aria-label="Imagen anterior"
+              class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-obsidian/75 hover:bg-gold text-gold hover:text-obsidian border border-gold/50 flex items-center justify-center transition-all duration-300 shadow-lg"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <button
+              onclick="nextSlide()"
+              aria-label="Imagen siguiente"
+              class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-obsidian/75 hover:bg-gold text-gold hover:text-obsidian border border-gold/50 flex items-center justify-center transition-all duration-300 shadow-lg"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <div class="absolute bottom-0 inset-x-0 p-5 sm:p-8 text-left">
+              <h3 id="slideshow-title" class="font-serif text-xl sm:text-2xl md:text-3xl text-gold-light tracking-wider mb-1.5">
+                Título del Servicio
+              </h3>
+              <p id="slideshow-description" class="text-xs sm:text-sm md:text-base text-gray-200 font-light max-w-3xl leading-relaxed">
+                Descripción detallada del equipamiento.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 py-4 bg-obsidian/95 border-t border-gold/20 flex flex-wrap items-center justify-between gap-3">
+            <div id="slideshow-dots" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            </div>
+            <button
+              id="slideshow-autoplay-btn"
+              onclick="toggleAutoplay()"
+              class="text-[11px] tracking-[0.2em] uppercase text-gold hover:text-gold-light border border-gold/30 px-3.5 py-1.5 rounded-full transition-colors"
+            >
+              ❚❚ PAUSAR
+            </button>
+          </div>
+
+        </div>
+      </div>
     </section>
 
-    <!-- =========================================
-         BOTÓN FLOTANTE WHATSAPP
-         Efecto de pulso constante y tooltip al hover.
-         En móvil se ajusta tamaño y posición.
-         ========================================= -->
-    <a href="https://wa.me/+59177994002" target="_blank" class="whatsapp-float" aria-label="Chatear por WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <!-- =========================================
-         FOOTER
-         Logo pequeño, datos de contacto e iconos
-         dorados de redes sociales con nombres.
-         ========================================= -->
-    <footer>
-       
- <div class="footer-logo">
-            <!-- REEMPLAZAR SRC POR: src="logo.png" -->
-            <a href="index.html">
-  <img src="logo.png" alt="Cent'Anni Footer Logo">
-                <p>Equipamiento y Servicios para Eventos</p>
-</a>
-            
+    <!-- =======================================================================
+         SECCIÓN 4: CONTACTO
+         ======================================================================= -->
+    <section id="contacto" class="scroll-section min-h-[calc(100vh-5rem)] flex-col items-center justify-center px-4 sm:px-8 py-14 border-t border-gold/15">
+      <div class="max-w-3xl w-full mx-auto bg-obsidian/75 backdrop-blur-lg border border-gold/35 rounded-3xl p-6 sm:p-10 md:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.85)]">
+        
+        <div class="text-center mb-8">
+          <span class="text-gold text-xs tracking-[0.3em] uppercase font-semibold">ATENCIÓN PERSONALIZADA</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-gold-light tracking-[0.14em] uppercase mt-2">
+            CONTÁCTANOS
+          </h2>
+          <div class="w-36 gold-divider-bar mx-auto mt-3 mb-4"></div>
+          <p class="text-xs sm:text-sm text-gray-300 font-light tracking-wider">
+            CUÉNTANOS SOBRE TU CELEBRACIÓN Y NUESTRO EQUIPO DISEÑARÁ UNA PROPUESTA A MEDIDA.
+          </p>
         </div>
-  <div class="footer-map">
-    <!-- Reemplaza el src por el enlace que copiaste de Google Maps -->
-    <div class="footer-info">
-      <h4>Nuestra Ubicación</h4>
-      <p>Av. Beijing s/n, esq. pje. Chajhura</p>
-        <p>Cochabamba, Bolivia</p>
-      <p>Teléfono: +591 77994002, +591 70350920</p>
-      <p>Horario: Lun - Dom de 8:00 a 20:00</p>
-    </div>
 
-    <!-- Columna con tu mapa -->
-    <div class="footer-mapa">
-      <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d436.5142425436815!2d-66.17429799964859!3d-17.355197837625212!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2sbo!4v1796352059623!5m2!1ses-419!2sbo" 
-        style="border:0;" 
-        allowfullscreen="" 
-        loading="lazy" 
-        referrerpolicy="strict-origin-when-cross-origin"
-              >
-      </iframe>
-    </div>
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="client-name" class="block text-xs tracking-[0.2em] uppercase text-gold-light mb-2">
+                Nombre Completo *
+              </label>
+              <input
+                type="text"
+                id="client-name"
+                required
+                placeholder="Ej. Valeria Mendoza"
+                class="w-full px-4 py-3 rounded-xl bg-black/60 border border-gold/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+              />
+            </div>
 
+            <div>
+              <label for="client-phone" class="block text-xs tracking-[0.2em] uppercase text-gold-light mb-2">
+                Número de Teléfono *
+              </label>
+              <input
+                type="tel"
+                id="client-phone"
+                required
+                placeholder="Ej. +591 700 00000"
+                class="w-full px-4 py-3 rounded-xl bg-black/60 border border-gold/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="client-email" class="block text-xs tracking-[0.2em] uppercase text-gold-light mb-2">
+              Correo Electrónico (Email) *
+            </label>
+            <input
+              type="email"
+              id="client-email"
+              required
+              placeholder="cliente@ejemplo.com"
+              class="w-full px-4 py-3 rounded-xl bg-black/60 border border-gold/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+            />
+          </div>
+
+          <div>
+            <label for="client-notes" class="block text-xs tracking-[0.2em] uppercase text-gold-light mb-2">
+              Observación / Detalles del Evento
+            </label>
+            <textarea
+              id="client-notes"
+              rows="4"
+              placeholder="Indícanos fecha tentativa, tipo de evento (boda, aniversario, cumpleaños), cantidad de invitados o equipamiento requerido..."
+              class="w-full px-4 py-3 rounded-xl bg-black/60 border border-gold/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all resize-none"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 text-center">
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-10 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-semibold text-xs sm:text-sm tracking-[0.25em] uppercase shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_32px_rgba(243,229,171,0.7)] transition-all duration-300"
+            >
+              ENVIAR SOLICITUD
+            </button>
+          </div>
+        </form>
+
+        <div id="contact-feedback" class="hidden mt-6 p-4 rounded-2xl bg-gold/15 border border-gold text-center">
+          <p class="font-serif text-gold-light text-lg mb-1">¡Gracias por contactar a CENT'ANNI!</p>
+          <p id="contact-feedback-text" class="text-xs sm:text-sm text-gray-200"></p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       SECCIÓN: BOTÓN FLOTANTE FIJO DE WHATSAPP CON EFECTO DESTELLANTE
+       ========================================================================= -->
+  <div
+    id="whatsapp-floating-wrapper"
+    class="fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-50 flex items-center"
+  >
+    <div class="relative group flex items-center">
+      <span
+        id="wa-tooltip"
+        class="pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-300 mr-3 px-4 py-2 rounded-full bg-obsidian/95 text-gold-light border border-gold/50 text-xs font-semibold tracking-[0.18em] uppercase whitespace-nowrap shadow-[0_5px_20px_rgba(0,0,0,0.8)]"
+      >
+        CHATEA CON NOSOTROS
+      </span>
+
+      <a
+        href="https://wa.me/59170000000?text=Hola%20CENT'ANNI,%20quisiera%20cotizar%20equipamiento%20y%20servicios%20para%20mi%20evento."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chatea con nosotros por WhatsApp"
+        class="whatsapp-flash-btn w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center border-2 border-gold-light shadow-2xl transition-transform duration-300"
+      >
+        <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current" viewBox="0 0 448 512">
+          <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+      </a>
+    </div>
   </div>
-  
-    
 
-        <div class="footer-social">
-            <div class="social-item">
-                <i class="fab fa-instagram"></i>
-                <span>Instagram</span>
+  <!-- =========================================================================
+       SECCIÓN: PIE DE PÁGINA (FOOTER)
+       ========================================================================= -->
+  <footer class="bg-obsidian/90 backdrop-blur-lg border-t border-gold/30 text-gray-300 py-8 px-4 sm:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-8 text-center md:text-left">
+
+      <div class="flex flex-col items-center md:items-start justify-center">
+        <a href="#home" onclick="navigateToSection('home'); return false;" class="inline-flex items-center gap-3 group">
+          <img
+            src="logo.png"
+            alt="CENT'ANNI Logo Footer"
+            style="width: 55pt; height: auto;"
+            class="object-contain drop-shadow-[0_0_8px_rgba(212,175,55,0.35)] transition-transform duration-300 group-hover:scale-105"
+            onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
+          />
+          <div id="footer-logo-fallback" style="width: 55pt;" class="hidden flex flex-col items-center">
+            <svg class="w-full h-auto" viewBox="0 0 100 60" fill="none">
+              <circle cx="50" cy="30" r="24" stroke="#D4AF37" stroke-width="2" />
+              <text x="50" y="34" text-anchor="middle" fill="#F3E5AB" font-family="'Playfair Display', serif" font-size="11" font-weight="700" letter-spacing="1.5">CENT'ANNI</text>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-lg tracking-[0.2em] text-gold-light">CENT'ANNI</span>
+            <span class="block text-[10px] tracking-[0.2em] text-gray-400 uppercase">Eventos &amp; Celebraciones</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex flex-col items-center justify-center space-y-2 text-xs sm:text-sm">
+        <p class="text-gold-light font-semibold tracking-[0.2em] uppercase">CONTACTO &amp; UBICACIÓN</p>
+        <p class="text-gray-300 font-light">Av. América y Av. Libertador Bolívar • Cochabamba, Bolivia</p>
+        <p class="text-gray-300 font-light">Tel: +591 700 00000 &nbsp;|&nbsp; contacto@centanni-eventos.com</p>
+        
+        <a
+  href="https://www.google.com/maps/search/?api=1&query=-17.354988, -66.174301"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="inline-flex items-center gap-2 mt-2 px-4 py-1.5 rounded-full bg-gold/10 hover:bg-gold/25 border border-gold/40 text-gold-light text-xs tracking-[0.18em] uppercase transition-all duration-300"
+>
+  <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+  </svg>
+  <span>VER UBICACIÓN EN GOOGLE MAPS</span>
+</a>
+          
+          
+      </div>
+
+      <div class="flex flex-col items-center md:items-end justify-center">
+        <div class="flex items-center justify-center gap-6 sm:gap-8">
+          
+          <a
+            href="https://www.instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-1.5 text-gold hover:text-gold-light transition-all duration-300"
+          >
+            <div class="w-10 h-10 rounded-full border border-gold/40 group-hover:border-gold-light group-hover:bg-gold/15 flex items-center justify-center transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
             </div>
-            <div class="social-item">
-                <i class="fab fa-facebook-f"></i>
-                <span>Facebook</span>
+            <span class="text-[10px] tracking-[0.2em] font-medium uppercase">INSTAGRAM</span>
+          </a>
+
+          <a
+            href="https://www.facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-1.5 text-gold hover:text-gold-light transition-all duration-300"
+          >
+            <div class="w-10 h-10 rounded-full border border-gold/40 group-hover:border-gold-light group-hover:bg-gold/15 flex items-center justify-center transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+              </svg>
             </div>
-            <div class="social-item">
-                <i class="fab fa-twitter"></i>
-                <span>Twitter</span>
+            <span class="text-[10px] tracking-[0.2em] font-medium uppercase">FACEBOOK</span>
+          </a>
+
+          <a
+            href="https://www.twitter.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-1.5 text-gold hover:text-gold-light transition-all duration-300"
+          >
+            <div class="w-10 h-10 rounded-full border border-gold/40 group-hover:border-gold-light group-hover:bg-gold/15 flex items-center justify-center transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+              </svg>
             </div>
+            <span class="text-[10px] tracking-[0.2em] font-medium uppercase">TWITTER</span>
+          </a>
+
         </div>
-    </footer>
+      </div>
 
-    <!-- =========================================
-         JAVASCRIPT
-         Controla el menú hamburguesa en dispositivos
-         móviles y cierra el menú al hacer clic en un enlace.
-         ========================================= -->
-    <script>
-        // Función para abrir/cerrar menú hamburguesa
-        function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-6 pt-4 border-t border-gold/15 text-center text-[11px] tracking-[0.2em] text-gray-500 uppercase">
+      © 2026 CENT'ANNI EQUIPAMIENTO Y EVENTOS. TODOS LOS DERECHOS RESERVADOS.
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SECCIÓN: LÓGICA INTERACTIVA EN JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    // 1. Configuración de fondos por sección
+    const sectionBackgrounds = {
+      home: {
+        primary: 'fondo.png',
+        fallback: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=80'
+      },
+      nosotros: {
+        primary: 'catalogo.png',
+        fallback: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1920&q=80'
+      },
+      catalogo: {
+        primary: 'catálogo.png',
+        fallback: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1920&q=80'
+      },
+      contacto: {
+        primary: 'catalogo.png',
+        fallback: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1920&q=80'
+      }
+    };
+
+    let currentActiveSection = 'home';
+
+    function handleBgFallback(imgElement) {
+      const fallbackUrl = sectionBackgrounds[currentActiveSection]?.fallback;
+      if (fallbackUrl && imgElement.src !== fallbackUrl) {
+        imgElement.src = fallbackUrl;
+      }
+    }
+
+    // =========================================================================
+    // Actualizar estado activo de navegación, fondo fullscreen y
+    // transparencia de la NAV: solo en HOME la barra es totalmente transparente.
+    // En NOSOTROS, CATÁLOGO y CONTACTO la NAV vuelve a su estado sólido oscuro.
+    // =========================================================================
+    function setActiveSectionUI(sectionName) {
+      if (!sectionBackgrounds[sectionName] || currentActiveSection === sectionName) return;
+      currentActiveSection = sectionName;
+
+      // --- Control de transparencia de la NAV ---
+      const mainHeader = document.getElementById('main-header');
+      if (mainHeader) {
+        if (sectionName === 'home') {
+          // En HOME: NAV totalmente transparente
+          mainHeader.classList.add('nav-transparent');
+        } else {
+          // En NOSOTROS, CATÁLOGO, CONTACTO: NAV con fondo sólido oscuro
+          mainHeader.classList.remove('nav-transparent');
         }
+      }
 
-        // Función para cerrar menú al seleccionar opción (UX móvil)
-        function closeMenu() {
-            const navLinks = document.getElementById('navLinks');
-            if (window.innerWidth <= 768) {
-                navLinks.classList.remove('active');
-            }
+      // Actualizar estilos de enlaces en NAV desktop
+      document.querySelectorAll('[data-nav-section]').forEach(link => {
+        if (link.getAttribute('data-nav-section') === sectionName) {
+          link.classList.add('border-gold', 'text-gold-light');
+          link.classList.remove('border-transparent', 'text-gray-300', 'text-gold');
+        } else {
+          link.classList.remove('border-gold', 'text-gold-light');
+          link.classList.add('border-transparent', 'text-gold');
         }
+      });
 
-        // Cerrar menú si se hace clic fuera de él en móvil
-        document.addEventListener('click', function(event) {
-            const nav = document.querySelector('nav');
-            const navLinks = document.getElementById('navLinks');
-            const hamburger = document.querySelector('.hamburger');
-            
-            if (!nav.contains(event.target) && navLinks.classList.contains('active')) {
-                navLinks.classList.remove('active');
-            }
-        });
+      // Actualizar estilos de enlaces en NAV móvil
+      document.querySelectorAll('[data-nav-section-mobile]').forEach(link => {
+        if (link.getAttribute('data-nav-section-mobile') === sectionName) {
+          link.classList.add('text-gold-light', 'font-semibold');
+          link.classList.remove('text-gold');
+        } else {
+          link.classList.remove('text-gold-light', 'font-semibold');
+          link.classList.add('text-gold');
+        }
+      });
 
-        // Efecto parallax suave al hacer scroll (opcional, mejora elegancia)
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const parallaxElements = document.querySelectorAll('section[style*="background-attachment: fixed"]');
-            
-            parallaxElements.forEach(el => {
-                el.style.backgroundPositionY = -(scrolled * 0.3) + 'px';
-            });
+      // Actualizar imagen de fondo fullscreen
+      const bgImg = document.getElementById('dynamic-bg-image');
+      if (bgImg && sectionBackgrounds[sectionName]) {
+        bgImg.src = sectionBackgrounds[sectionName].primary;
+      }
+    }
+
+    function navigateToSection(sectionName) {
+      const targetSection = document.getElementById(sectionName);
+      if (targetSection) {
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveSectionUI(sectionName);
+      }
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('.scroll-section');
+      const observerOptions = {
+        root: null,
+        rootMargin: '-35% 0px -45% 0px',
+        threshold: 0
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveSectionUI(entry.target.id);
+          }
         });
-    </script>
+      }, observerOptions);
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const openIcon = document.getElementById('hamburger-icon');
+      const closeIcon = document.getElementById('close-menu-icon');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!drawer || !openIcon || !closeIcon || !btn) return;
+
+      const isHidden = drawer.classList.contains('hidden');
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function goToCatalogCategory(category) {
+      navigateToSection('catalogo');
+      filterCatalog(category);
+    }
+
+    // 2. Base de datos del Slideshow del Catálogo
+    const catalogSlides = [
+      {
+        category: 'SILLAS',
+        title: 'Sillas Tiffany Doradas y Cristal',
+        description: 'Sillas clásicas Tiffany en acabado oro metálico, acrílico transparente Ghost y medallón Luis XVI con cojines acolchados de terciopelo.',
+        image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'SILLAS',
+        title: 'Sillería de Ceremonia y Gala',
+        description: 'Sillas Crossback y modelos ergonómicos de lujo que combinan confort superior y estética refinada para bodas y aniversarios.',
+        image: 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'MESAS',
+        title: 'Mesas Imperiales y de Banquete',
+        description: 'Mesas rectangulares de madera noble, tableros espejo y mesas redondas vestidas con mantelería de hilo fino para recepciones inolvidables.',
+        image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'MESAS',
+        title: 'Mesas Cóctel y Lounge VIP',
+        description: 'Mesas altas iluminadas y de cristal templado ideales para recepciones, brindis de bienvenida y zonas sociales exclusivas.',
+        image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'TOLDOS',
+        title: 'Toldos Arquitectónicos y Carpas de Cristal',
+        description: 'Estructuras tensionadas de gran formato, techos transparentes y drapeados en tela aérea con iluminación cálida integrada.',
+        image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'TOLDOS',
+        title: 'Pabellones para Eventos al Aire Libre',
+        description: 'Cobertura climática elegante para jardines y haciendas, garantizando protección y sofisticación en cada celebración.',
+        image: 'https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'FLORES',
+        title: 'Arreglos Florales y Centros de Mesa',
+        description: 'Composiciones botánicas de autor con rosas importadas, orquídeas y follaje fino diseñados a medida de la paleta de tu evento.',
+        image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'FLORES',
+        title: 'Arcos Florales y Escenarios Botánicos',
+        description: 'Estructuras florales monumentales para altares, mesas principales y fondos fotográficos de alto impacto visual.',
+        image: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'GLOBOS',
+        title: 'Esculturas Orgánicas y Arcos de Globos',
+        description: 'Instalaciones artísticas con globos cromados dorados, perlados y mate para cumpleaños, aniversarios y lanzamientos.',
+        image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'GLOBOS',
+        title: 'Decoración Temática con Globos de Lujo',
+        description: 'Combinaciones personalizadas de texturas y alturas para dar dinamismo, alegría y glamour a celebraciones especiales.',
+        image: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'ADORNOS Y MÁS...',
+        title: 'Vajilla de Porcelana y Platos de Sitio Dorados',
+        description: 'Platos base con filo de oro, cubertería dorada estilo espejo y cristalería tallada para cenas de gala de primer nivel.',
+        image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'ADORNOS Y MÁS...',
+        title: 'Candelabros, Escenarios y Detalles de Gala',
+        description: 'Candelabros de cristal, pedestales dorados, alfombras de ceremonia y ambientación escenográfica para aniversarios y cumpleaños.',
+        image: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1400&q=80'
+      },
+      {
+        category: 'ADORNOS Y MÁS...',
+        title: 'Ambientación Integral y Escenarios Personalizados',
+        description: 'Backdrops exclusivos, iluminación arquitectónica y piezas decorativas únicas que transforman cualquier espacio.',
+        image: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80'
+      }
+    ];
+
+    let filteredSlides = [...catalogSlides];
+    let currentSlideIndex = 0;
+    let activeCategoryFilter = 'SILLAS';
+    let autoplayInterval = null;
+    let isAutoplayActive = true;
+
+    const categoriesList = ['SILLAS', 'MESAS', 'TOLDOS', 'FLORES', 'GLOBOS', 'ADORNOS Y MÁS...'];
+
+    function renderCatalogFilters() {
+      const container = document.getElementById('catalog-filters');
+      if (!container) return;
+
+      container.innerHTML = categoriesList.map(cat => {
+        const isActive = cat === activeCategoryFilter;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="filterCatalog('${cat}')"
+            class="cat-pill ${isActive ? 'active' : ''} text-[11px] sm:text-xs"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterCatalog(category) {
+      activeCategoryFilter = category;
+      filteredSlides = catalogSlides.filter(item => item.category.toLowerCase() === category.toLowerCase());
+      currentSlideIndex = 0;
+      renderCatalogFilters();
+      renderCurrentSlide();
+    }
+
+    function renderCurrentSlide() {
+      if (!filteredSlides.length) return;
+      const slide = filteredSlides[currentSlideIndex];
+
+      const imgEl = document.getElementById('slideshow-image');
+      const badgeEl = document.getElementById('slideshow-category-badge');
+      const counterEl = document.getElementById('slideshow-counter');
+      const titleEl = document.getElementById('slideshow-title');
+      const descEl = document.getElementById('slideshow-description');
+      const dotsEl = document.getElementById('slideshow-dots');
+
+      if (!imgEl || !badgeEl || !counterEl || !titleEl || !descEl || !dotsEl) return;
+
+      imgEl.classList.remove('ken-burns-active');
+      void imgEl.offsetWidth;
+      imgEl.src = slide.image;
+      imgEl.alt = slide.title;
+      imgEl.classList.add('ken-burns-active');
+
+      badgeEl.textContent = slide.category;
+      counterEl.textContent = `${currentSlideIndex + 1} / ${filteredSlides.length}`;
+      titleEl.textContent = slide.title;
+      descEl.textContent = slide.description;
+
+      dotsEl.innerHTML = filteredSlides.map((_, idx) => `
+        <button
+          onclick="goToSlide(${idx})"
+          aria-label="Ir a imagen ${idx + 1}"
+          class="h-2 rounded-full transition-all duration-300 ${
+            idx === currentSlideIndex ? 'w-7 bg-gold' : 'w-2 bg-gray-600 hover:bg-gold/60'
+          }"
+        ></button>
+      `).join('');
+    }
+
+    function nextSlide() {
+      currentSlideIndex = (currentSlideIndex + 1) % filteredSlides.length;
+      renderCurrentSlide();
+    }
+
+    function prevSlide() {
+      currentSlideIndex = (currentSlideIndex - 1 + filteredSlides.length) % filteredSlides.length;
+      renderCurrentSlide();
+    }
+
+    function goToSlide(index) {
+      currentSlideIndex = index;
+      renderCurrentSlide();
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayInterval = setInterval(() => {
+        if (isAutoplayActive) {
+          nextSlide();
+        }
+      }, 5000);
+    }
+
+    function stopAutoplay() {
+      if (autoplayInterval) clearInterval(autoplayInterval);
+    }
+
+    function toggleAutoplay() {
+      isAutoplayActive = !isAutoplayActive;
+      const btn = document.getElementById('slideshow-autoplay-btn');
+      btn.textContent = isAutoplayActive ? '❚❚ PAUSAR' : '▶ REPRODUCIR';
+    }
+
+    // 3. Manejo del Formulario de Contacto
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+
+      const feedbackBox = document.getElementById('contact-feedback');
+      const feedbackText = document.getElementById('contact-feedback-text');
+
+      feedbackText.textContent = `Hemos recibido tu solicitud, ${name}. Nos comunicaremos contigo al ${phone} o vía correo (${email}) a la brevedad posible.`;
+      feedbackBox.classList.remove('hidden');
+
+      event.target.reset();
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      // Garantizar que al iniciar la página la NAV esté transparente (estamos en HOME)
+      const mainHeader = document.getElementById('main-header');
+      if (mainHeader) {
+        mainHeader.classList.add('nav-transparent');
+      }
+
+      filterCatalog('SILLAS');
+      startAutoplay();
+      initScrollSpy();
+    });
+  </script>
 </body>
 </html>
